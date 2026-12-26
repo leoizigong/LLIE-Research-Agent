@@ -93,6 +93,14 @@ def make(root):
            '', '## 1　检索如何改变了选题','',
            '|检索分支|UTC 日期|轮数|分支内题名|新增题名|来源调用失败|',
            '|---|---|---:|---:|---:|---:|']
+    if root==HERE:
+        demo=agent.read(HERE/'deepseek-demo/search.json')
+        note=(f"**另附模型实验**　[本地 DeepSeek 检索记录](deepseek-demo/review.md)展示 {len(demo['steps'])} 轮真实模型选择及反馈，共保留 {len(demo['docs'])} 条分支内题名。下表的原始三组检索由规则规划器完成，模型实验单独统计。")
+        extra=[d for d in demo["docs"] if agent.normalize(d["title"]) not in {agent.normalize(x["title"]) for x in records}]
+        choices=[h["decision"]["choice"] for h in demo["steps"]]
+        note+=f" 选中编号依次为 {choices}，与规则首选一致。比原始矩阵多出 {len(extra)} 个题名。采集时间与返回数量有差异，无法据此证明模型提升了检索效果。"
+        idx=lines.index('## 1　检索如何改变了选题')
+        lines[idx:idx]=[note,'']
     seen=set()
     fails=0
     for (folder,run),(_,_,_,name) in zip(runs,BRANCHES):
@@ -150,11 +158,19 @@ def make(root):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--live',action='store_true')
-    p.add_argument('--ollama',help='可选本机 Ollama 模型名，配合 --live')
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument("--deepseek",action="store_true",help="使用 DeepSeek 官方 API，需 DEEPSEEK_API_KEY，按量计费")
+    mode.add_argument('--api-model',help='本机 Chat Completions 模型名，配合 --live')
+    mode.add_argument('--ollama',help='可选本机 Ollama 模型名，配合 --live')
     p.add_argument('--out',type=Path,help='仅用于联网模式，指定新目录')
     args=p.parse_args()
-    if (args.out or args.ollama) and not args.live:
+    if (args.out or args.ollama or args.api_model or args.deepseek) and not args.live:
         p.error('联网参数需配合 --live')
+    if args.deepseek:
+        try:
+            agent.planner.ChatPlanner('deepseek-flash',deepseek=True)
+        except ValueError as exc:
+            p.error(str(exc))
     root=HERE
     if args.live:
         root=(args.out or HERE/'live').resolve()
@@ -165,6 +181,10 @@ def main():
         subprocess.run([sys.executable,'-B','-X','utf8',HERE/script,*a],check=True)
     for name,config,n,_ in BRANCHES:
         extra=['--live','--rounds',str(n),'--size','12'] if args.live else []
+        if args.deepseek:
+            extra+=['--deepseek']
+        if args.api_model:
+            extra+=['--api-model',args.api_model]
         if args.ollama:
             extra+=['--ollama',args.ollama]
         run('agent.py','--config',HERE/config,'--out',root/name,*extra)

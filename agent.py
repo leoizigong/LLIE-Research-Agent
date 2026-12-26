@@ -1,5 +1,6 @@
 """依据证据缺口迭代检索，记录每轮选择和失败情况。默认离线回放。"""
 import argparse
+import planner
 import json
 import re
 import time
@@ -90,12 +91,16 @@ def propose(model, cfg, docs, history):
     return cfg["topic"],term,"本地模型建议 "+reason
 
 
-def collect(cfg, rounds, size, model=None):
+def collect(cfg, rounds, size, model=None, api=None):
     docs, history, last = {}, [], 0
     for _ in range(rounds):
         choice = plan(cfg, docs, history)
         if not choice:
             break
+        decision=None
+        if api:
+            choice,decision=planner.choose(api,cfg,docs,history,choice)
+        before=set(docs)
         topic, term, reason = choice
         if model and docs and len(history)%2:
             try:
@@ -128,6 +133,9 @@ def collect(cfg, rounds, size, model=None):
                         docs[key]["sources"].append(source)
             except Exception as exc:
                 step["sources"][source] = f"失败 {type(exc).__name__} {getattr(exc,'code','')}"
+        if decision:
+            step["decision"]=decision
+            step["score"]=sum(1+2*int(len(docs[k]["hits"])>=2) for k in docs.keys()-before)
         history.append(step)
         print(topic, term, step["sources"], "+", step["added"], flush=True)
     return dict(date=datetime.now(timezone.utc).isoformat(), config=cfg, steps=history, docs=list(docs.values()))
@@ -141,6 +149,12 @@ def report(run, reviewed):
            "## 检索轨迹", "", "|轮次|查询|选取理由|原始返回或错误|新增|","|---|---|---|---|---|"]
     for i, h in enumerate(run["steps"], 1):
         out.append(f"|{i}|{h['topic']} + {h['term']}|{h['reason']}|{h['sources']}|{h['added']}|")
+    if any("decision" in h for h in run["steps"]):
+        out+=["","## 大模型决策记录","","父节点 0 为新方向。得分为新增题名数加上同时命中至少两组特征的新题名数的两倍。完整候选见 [search.json](search.json)。",""]
+        for i,h in enumerate(run["steps"],1):
+            d=h.get("decision")
+            if d:
+                out.append(f"- 第 {i} 轮 · {d['provider']} / {d['model']} · {h['reason']} · {len(d['candidates'])} 个候选 · 得分 {h['score']}")
     if not docs:
         out += ["", "**实时来源没有可用结果，不能得出查新结论。**"]
     out += ["", "## 按证据缺口补查", ""]
@@ -168,18 +182,36 @@ def report(run, reviewed):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true", help="联网检索，默认读取本地快照")
-    parser.add_argument("--ollama", help="可选，本机 Ollama 模型名称，联网轮次交替使用规则与模型")
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument("--deepseek",action="store_true",help="使用 DeepSeek 官方 API，需 DEEPSEEK_API_KEY，按量计费")
+    mode.add_argument("--api-model",help="通过本机 Chat Completions API 每轮选择一个检索方案")
+    mode.add_argument("--ollama", help="可选，本机 Ollama 模型名称，联网轮次交替使用规则与模型")
     parser.add_argument("--config", type=Path, default=HERE/"topic.json")
     parser.add_argument("--rounds", type=int, default=6, choices=range(1,21))
     parser.add_argument("--size", type=int, default=10, choices=range(1,31))
     parser.add_argument("--out", type=Path, help="结果目录")
     args = parser.parse_args()
+    if (args.api_model or args.ollama or args.deepseek) and not args.live:
+        parser.error("启用模型需指定 --live")
+    try:
+        api=None
+        if args.deepseek:
+            api=planner.ChatPlanner("deepseek-flash",deepseek=True)
+        elif args.api_model:
+            api=planner.ChatPlanner(args.api_model)
+    except ValueError as exc:
+        parser.error(str(exc))
     cfg = read(args.config)
     folder = args.out or HERE/("live" if args.live else "evidence")
     folder.mkdir(parents=True, exist_ok=True)
     cache = folder/"search.json"
     if args.live:
-        run = collect(cfg, args.rounds, args.size,args.ollama)
+        if api and cache.exists():
+            parser.error("API 模式请用 --out 指定新的输出目录，保留已有快照")
+        try:
+            run = collect(cfg, args.rounds, args.size,args.ollama,api)
+        except RuntimeError as exc:
+            parser.error(str(exc))
         if not run["docs"] and cache.exists():
             folder = folder/"failed"
             folder.mkdir(exist_ok=True)

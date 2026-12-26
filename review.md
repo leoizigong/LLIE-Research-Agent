@@ -6,6 +6,8 @@
 
 [Agent 说明](README.md) · [逐篇筛查矩阵](matrix.csv) · [补查队列](prior_art.md) · [代码与实验报告](https://github.com/leoizigong/MR-Illuminate/blob/e3ee5735f61e8e2329c3eab7387a08441137c134/report.md)
 
+**另附模型实验**　[本地 DeepSeek 检索记录](deepseek-demo/review.md)展示 4 轮真实模型选择及反馈，共保留 44 条分支内题名。下表的原始三组检索由规则规划器完成，模型实验单独统计。 选中编号依次为 [1, 1, 1, 1]，与规则首选一致。比原始矩阵多出 2 个题名。采集时间与返回数量有差异，无法据此证明模型提升了检索效果。
+
 ## 1　检索如何改变了选题
 
 |检索分支|UTC 日期|轮数|分支内题名|新增题名|来源调用失败|
