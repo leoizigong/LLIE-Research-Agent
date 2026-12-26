@@ -1,0 +1,39 @@
+{
+  "idea": "检验 MR. Illuminate 是否已有跨阶段的注意力输出复用，重点排除同模型的后续改进及图像编辑领域先例。",
+  "topic": "MR. Illuminate",
+  "seeds": [
+    "diffusion",
+    "low light",
+    "video"
+  ],
+  "neighbors": [
+    "diffusion inversion",
+    "diffusion editing",
+    "diffusion models",
+    "image editing",
+    "low light image enhancement"
+  ],
+  "features": {
+    "投影后复用": [
+      "attention output",
+      "output projection",
+      "feature caching",
+      "feature reuse"
+    ],
+    "跨阶段注入": [
+      "attention injection",
+      "inversion",
+      "attention replacement"
+    ],
+    "省略计算": [
+      "skip",
+      "acceleration",
+      "redundant computation"
+    ],
+    "等价性": [
+      "exact",
+      "lossless",
+      "equivalence"
+    ]
+  }
+}
