@@ -143,7 +143,7 @@ def make(root):
             '', '## 5　查新结论与复核条件','',risk(cards) if ok and not fails else '实验或检索存在异常，暂停作出综合判断。','',
             '将“使用缓存”“精确特征替换”或“加速 MR. Illuminate”单独作为贡献都过宽。此次可复核的贡献是给出适用条件、实现并测量该特定组合。现有证据不足以证明全球首创或达到专利授权标准。保存的快照不包含所有专利族、未公开申请或全部论文正文。',
             '', '发现同层同时间步跨阶段直接读取投影输出且一次性释放的早期实现时，应更新 [核对记录](sources.json)，复查公开日期和使用条件。若不同分辨率或精度出现像素差异，应缩小适用范围，并分别测量仅释放、仅跳算和二者组合。','']
-    (root/'review.md').write_text('\n'.join(lines),encoding='utf8')
+    (root/'review.md').write_text('\n'.join(lines),encoding='utf8',newline='\n')
     print('综合综述',root/'review.md',len(records),'条', '摘要一致' if ok else '警告：摘要有差异')
 
 
@@ -159,7 +159,7 @@ def main():
     if args.live:
         root=(args.out or HERE/'live').resolve()
         root.mkdir(parents=True,exist_ok=False)
-        (root/'README.md').write_text('在线重检结果。实验为原始样本，方法对照使用 2026-12-26 已核对材料。',encoding='utf8')
+        (root/'README.md').write_text('在线重检结果。实验为原始样本，方法对照使用 2026-12-26 已核对材料。',encoding='utf8',newline='\n')
         (root/'sources.json').write_bytes((HERE/'sources.json').read_bytes())
     def run(script,*a):
         subprocess.run([sys.executable,'-B','-X','utf8',HERE/script,*a],check=True)

@@ -184,13 +184,13 @@ def main():
             folder = folder/"failed"
             folder.mkdir(exist_ok=True)
             cache = folder/"search.json"
-        cache.write_text(json.dumps(run,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+        cache.write_text(json.dumps(run,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")
     else:
         run = read(cache)
         if run["config"] != cfg:
             parser.error("主题与快照不符，请指定 --live 和新的 --out 目录")
     reviewed = read(HERE/"reviewed.json") if args.config.resolve() in (HERE/"topic.json", HERE/"replay.json") else []
-    (folder/"review.md").write_text(report(run, reviewed), encoding="utf8")
+    (folder/"review.md").write_text(report(run, reviewed), encoding="utf8",newline="\n")
     print(f"{len(run['docs'])} unique records | {len(run['steps'])} rounds | {folder/'review.md'}")
     if not run["docs"]:
         raise SystemExit(2)
