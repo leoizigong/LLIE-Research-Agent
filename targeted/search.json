@@ -1,0 +1,416 @@
+{
+  "date": "2026-12-26T11:07:53.565434+00:00",
+  "config": {
+    "idea": "检验 MR. Illuminate 是否已有跨阶段的注意力输出复用，重点排除同模型的后续改进及图像编辑领域先例。",
+    "topic": "MR. Illuminate",
+    "seeds": [
+      "diffusion",
+      "low light",
+      "video"
+    ],
+    "neighbors": [
+      "diffusion inversion",
+      "diffusion editing",
+      "diffusion models",
+      "image editing",
+      "low light image enhancement"
+    ],
+    "features": {
+      "投影后复用": [
+        "attention output",
+        "output projection",
+        "feature caching",
+        "feature reuse"
+      ],
+      "跨阶段注入": [
+        "attention injection",
+        "inversion",
+        "attention replacement"
+      ],
+      "省略计算": [
+        "skip",
+        "acceleration",
+        "redundant computation"
+      ],
+      "等价性": [
+        "exact",
+        "lossless",
+        "equivalence"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "topic": "MR. Illuminate",
+      "term": "diffusion",
+      "reason": "核对主问题",
+      "added": 2,
+      "sources": {
+        "arXiv": 1,
+        "Crossref": 12
+      }
+    },
+    {
+      "topic": "MR. Illuminate",
+      "term": "low light",
+      "reason": "核对主问题",
+      "added": 0,
+      "sources": {
+        "arXiv": 1,
+        "Crossref": 12
+      }
+    },
+    {
+      "topic": "MR. Illuminate",
+      "term": "video",
+      "reason": "核对主问题",
+      "added": 0,
+      "sources": {
+        "arXiv": 1,
+        "Crossref": 12
+      }
+    },
+    {
+      "topic": "diffusion inversion",
+      "term": "attention output",
+      "reason": "补查投影后复用，已有 0 条",
+      "added": 1,
+      "sources": {
+        "arXiv": 0,
+        "Crossref": 12
+      }
+    },
+    {
+      "topic": "MR. Illuminate",
+      "term": "attention output",
+      "reason": "补查投影后复用，已有 0 条",
+      "added": 0,
+      "sources": {
+        "arXiv": 0,
+        "Crossref": 12
+      }
+    },
+    {
+      "topic": "diffusion editing",
+      "term": "attention output",
+      "reason": "补查投影后复用，已有 0 条",
+      "added": 7,
+      "sources": {
+        "arXiv": 0,
+        "Crossref": 12
+      }
+    },
+    {
+      "topic": "diffusion models",
+      "term": "attention output",
+      "reason": "补查投影后复用，已有 0 条",
+      "added": 20,
+      "sources": {
+        "arXiv": 11,
+        "Crossref": 12
+      }
+    }
+  ],
+  "docs": [
+    {
+      "title": "Fast Training-Free Low-Light Video Enhancement with a Frozen Image Diffusion Prior",
+      "url": "https://arxiv.org/abs/2611.22551v1",
+      "year": "2026",
+      "hits": {
+        "跨阶段注入": [
+          "inversion"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "MR. Illuminate: Zero-Shot Low-Light Image Enhancement with Diffusion Prior",
+      "url": "https://doi.org/10.1109/cvpr54509.2026.00793",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Conditioning Matters: Stabilizing Inversion and Attention in Diffusion Image Editing",
+      "url": "https://doi.org/10.1007/978-3-032-37657-2_22",
+      "year": "2026",
+      "hits": {
+        "跨阶段注入": [
+          "inversion"
+        ]
+      },
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Self-Attention Decomposition for Training Free Diffusion Editing",
+      "url": "https://doi.org/10.1109/icassp55912.2026.11460432",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "LIME: Localized Image Editing via Attention Regularization in Diffusion Models",
+      "url": "https://doi.org/10.1109/wacv61041.2025.00032",
+      "year": "2025",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Towards Efficient Diffusion-Based Image Editing with Instant Attention Masks",
+      "url": "https://doi.org/10.1609/aaai.v38i7.28622",
+      "year": "2024",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Controlling Attention Map Better for Text-Guided Image Editing Diffusion Models",
+      "url": "https://doi.org/10.1007/978-981-97-5615-5_5",
+      "year": "2024",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Handwritten-Text-Image Editing with Diffusion Models and Attention-Based Matching",
+      "url": "https://doi.org/10.1007/978-981-95-4395-3_29",
+      "year": "2025",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "PS-Diffusion: Photorealistic Subject-Driven Image Editing with Disentangled Control and Attention",
+      "url": "https://doi.org/10.1109/cvpr52734.2025.01706",
+      "year": "2025",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Melodia: Training-Free Music Editing Guided by Attention Probing in Diffusion Models",
+      "url": "https://doi.org/10.1609/aaai.v40i3.37204",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Complementary Internal Responses for Input-Level Backdoor Detection in Text-to-Image Diffusion Models",
+      "url": "https://arxiv.org/abs/2612.25377v1",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Energy-Based Cross Attention for Bayesian Context Update in Text-to-Image Diffusion Models",
+      "url": "https://arxiv.org/abs/2306.09869v3",
+      "year": "2023",
+      "hits": {},
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Faster Diffusion via Temporal Attention Decomposition",
+      "url": "https://arxiv.org/abs/2404.02747v3",
+      "year": "2024",
+      "hits": {},
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "MotifFlow: Training-Free, Self-Contained Style Transfer from Color to Motif in Rectified Flow Transformers",
+      "url": "https://arxiv.org/abs/2611.33371v2",
+      "year": "2026",
+      "hits": {
+        "投影后复用": [
+          "attention output"
+        ],
+        "跨阶段注入": [
+          "attention injection"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "CatVersion: Concatenating Embeddings for Diffusion-Based Text-to-Image Personalization",
+      "url": "https://arxiv.org/abs/2311.14631v2",
+      "year": "2023",
+      "hits": {
+        "投影后复用": [
+          "attention output"
+        ],
+        "跨阶段注入": [
+          "inversion"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Remember, but Drop the Clocks: Training-Free Denoising Residuals for Multimodal Diffusion Language Models",
+      "url": "https://arxiv.org/abs/2612.11920v1",
+      "year": "2026",
+      "hits": {
+        "投影后复用": [
+          "attention output"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "MAST: Mask-Guided Attention Control for Training-Free Regional-Multi Style Transfer",
+      "url": "https://arxiv.org/abs/2604.12281v2",
+      "year": "2026",
+      "hits": {
+        "投影后复用": [
+          "attention output"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "FreqForcing: Autoregressive Long Video Generation via Spectral Self-Anchoring",
+      "url": "https://arxiv.org/abs/2607.27110v3",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "LatentWarp: Consistent Diffusion Latents for Zero-Shot Video-to-Video Translation",
+      "url": "https://arxiv.org/abs/2311.00353v1",
+      "year": "2023",
+      "hits": {},
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "In-Context Brush: Zero-shot Customized Subject Insertion with Context-Aware Latent Space Manipulation",
+      "url": "https://arxiv.org/abs/2505.20271v1",
+      "year": "2025",
+      "hits": {},
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models",
+      "url": "https://arxiv.org/abs/2612.35525v1",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Diffusion Models Without Attention",
+      "url": "https://doi.org/10.1109/cvpr52733.2024.00787",
+      "year": "2024",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Dynamic Dual-Output Diffusion Models",
+      "url": "https://doi.org/10.1109/cvpr52688.2022.01119",
+      "year": "2022",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Heat Diffusion Models - Interpixel Attention Mechanism",
+      "url": "https://doi.org/10.1007/978-3-032-31236-5_1",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Improving cell localization with attention-guided diffusion models",
+      "url": "https://doi.org/10.1016/j.engappai.2025.113507",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "SAT: Self-Attention Control for Diffusion Models Training",
+      "url": "https://doi.org/10.1145/3607827.3616838",
+      "year": "2023",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Correspondence-Attention Alignment for Multi-View Diffusion Models",
+      "url": "https://doi.org/10.1109/cvpr54509.2026.00221",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Shenbi: accelerating video diffusion models with INT8-attention",
+      "url": "https://doi.org/10.1007/s11432-025-4915-9",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Metric for Evaluating Stable Diffusion Models Using Attention Maps",
+      "url": "https://doi.org/10.1109/fllm63129.2024.10852446",
+      "year": "2024",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Revealing the Attention Floating Mechanism in Masked Diffusion Models",
+      "url": "https://doi.org/10.18653/v1/2026.findings-acl.404",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    }
+  ]
+}

@@ -21,7 +21,7 @@ def rank(runs):
         # 优先查同时报道反演注入和减少运算的工作，只有领域相似的记录保留在表尾。
         for label,words in {
            "inversion":["inversion","ddim"],"injection":["injection","replacement"],
-           "reuse":["cache","caching","reuse","projection"],
+           "reuse":["cache","caching","reuse","projection","attention output"],
            "skip":["skip","redundant computation","acceleration","accelerating"],
            "exact":["equivalent","lossless","exact"],"llie":["low light","illumination"]}.items():
             item[label]=int(any(w in terms for w in words))
@@ -35,9 +35,9 @@ def rank(runs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=HERE, help="包含 evidence 和 efficiency 两个检索目录的路径")
+    parser.add_argument("--root", type=Path, default=HERE, help="包含 evidence、efficiency 和 targeted 三个检索目录的路径")
     root = parser.parse_args().root
-    runs=[(d,read(root/d/"search.json")) for d in ("evidence","efficiency")]
+    runs=[(d,read(root/d/"search.json")) for d in ("evidence","efficiency","targeted")]
     records=rank(runs)
     if not records:
         raise SystemExit("无文献可供分析")
@@ -49,8 +49,8 @@ def main():
     counts=Counter(k for r in records for k in axes if r[k])
     all_hits=sum(all(r[k] for k in axes) for r in records)
     lines=["# 反例优先阅读清单","",f"共 {sum(len(r['steps']) for _,r in runs)} 轮，合并后 {len(records)} 个题名。六组均出现的记录有 {all_hits} 条。",
-           "","只检查题名及已保存的命中词。1 表示文本出现线索，0 表示未匹配。不能用 0 判断正文没有该方法。",
-           "","[完整矩阵](matrix.csv) · [低光检索](evidence/review.md) · [加速检索](efficiency/review.md)","",
+           "","只检查题名及已保存的命中词。1 表示文本出现线索（含 attention output 等宽泛候选词），0 表示未匹配。不能用 0 判断正文没有该方法。",
+           "","[完整矩阵](matrix.csv) · [低光检索](evidence/review.md) · [加速检索](efficiency/review.md) · [定向检索](targeted/review.md)","",
            "|文献|反演|注入|复用|跳算|精确|低光|","|---|---|---|---|---|---|---|"]
     for r in records[:12]:
         lines.append("|["+r["title"].replace("|","/")+"]("+r["url"]+")|"+"|".join(str(r[k]) for k in axes)+"|")

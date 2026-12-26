@@ -57,7 +57,7 @@ DDIM 反演后按时间步逆序消费上采样块的输出投影，计算不满
 - 论文 [DiTFastAttn: Attention Compression for Diffusion Transformer Models](https://arxiv.org/abs/2406.08552)。利用邻近时间步相似性和空间局部性等冗余压缩注意力。 本项目配对同一时间步反演与采样，不对相邻时间步作近似。
 - 预印本 [FeatFix: Reuse What You Verify through Local Exact-Feature Correction for Faster Cached Diffusion Inference](https://arxiv.org/abs/2607.27842)。重新利用验证时已有的精确特征修正局部预测。 精确特征复用已有先例。这里判定当前计算必被完全覆盖，且无额外验证前向。
 - 专利 [CN118536554B](https://patents.google.com/patent/CN118536554B/zh)。利用窗口注意力和全注意力之间的残差进行加速。 本实验不引入窗口近似，也不缓存两种注意力之间的残差。
-- 专利 [US20260111733A1](https://patents.google.com/patent/US20260111733A1/en)。按校准阶段的逐层误差决定缓存位置与时间。 本实验由单样本覆盖语义决定复用资格，无需阈值拟合。
+- 专利 [US20260111733A1](https://patents.google.com/patent/US20260111733A1/en)。第 1 项按数据结构选择跳层并读取紧邻前轮输出，第 5 项追加校准。 本项目按同层同时间步跨阶段取值。
 
 ## 下一步
 
