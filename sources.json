@@ -73,6 +73,15 @@
   ],
   [
     "注入",
+    "CatVersion",
+    "https://arxiv.org/abs/2311.14631",
+    "摘要",
+    "在文本编码器的键和值上拼接嵌入，学习个性概念与基类的差异，并在注意力输出上形成残差。",
+    "inversion 指向个性化学习，attention output 仍参与残差计算。仅凭两词共现不能推断有同一步 DDIM 投影缓存。",
+    "????"
+  ],
+  [
+    "注入",
     "MotifFlow",
     "https://arxiv.org/abs/2611.33371v2",
     "摘要",
